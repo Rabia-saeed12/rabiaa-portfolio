@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rabia Saeed | Modern Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#faf7f2;
+color:#222;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-5;
+overflow:hidden;
+}
+
+.bg span{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.4;
+animation:move 10s infinite alternate;
+}
+
+.bg span:nth-child(1){
+width:350px;
+height:350px;
+background:#ffc6c6;
+top:-100px;
+left:-100px;
+}
+
+.bg span:nth-child(2){
+width:300px;
+height:300px;
+background:#ffd6a5;
+bottom:-80px;
+right:-80px;
+}
+
+.bg span:nth-child(3){
+width:250px;
+height:250px;
+background:#caffbf;
+top:40%;
+left:40%;
+}
+
+@keyframes move{
+100%{
+transform:translateY(40px) translateX(40px);
+}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.5);
+backdrop-filter:blur(18px);
+border-radius:25px;
+z-index:999;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+color:#ff6b6b;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#444;
+font-weight:600;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ff6b6b;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:140px 8% 80px;
+gap:70px;
+}
+
+/* LEFT */
+
+.hero-left h1{
+font-size:85px;
+line-height:1;
+font-weight:800;
+margin-bottom:20px;
+color:#222;
+}
+
+.hero-left h1 span{
+color:#ff6b6b;
+}
+
+.hero-left h3{
+font-size:22px;
+font-weight:600;
+color:#ff6b6b;
+margin-bottom:18px;
+}
+
+.hero-left p{
+font-size:18px;
+line-height:2;
+color:#555;
+margin-bottom:35px;
+max-width:650px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.primary-btn{
+background:#ff6b6b;
+color:white;
+box-shadow:0 10px 25px rgba(255,107,107,0.35);
+}
+
+.secondary-btn{
+background:white;
+color:#ff6b6b;
+border:2px solid #ff6b6b;
+}
+
+.btn:hover{
+transform:translateY(-6px);
+}
+
+/* RIGHT SIDE */
+
+.hero-right{
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* CIRCLE IMAGE SLIDER */
+
+.circle-slider{
+position:relative;
+width:420px;
+height:420px;
+border-radius:50%;
+overflow:hidden;
+border:10px solid rgba(255,255,255,0.7);
+box-shadow:
+0 20px 50px rgba(0,0,0,0.08),
+0 0 60px rgba(255,107,107,0.2);
+}
+
+.slides{
+display:flex;
+width:300%;
+height:100%;
+animation:slide 12s infinite;
+}
+
+.slides img{
+width:100%;
+height:420px;
+object-fit:cover;
+border-radius:50%;
+}
+
+@keyframes slide{
+
+0%{transform:translateX(0);}
+30%{transform:translateX(0);}
+
+35%{transform:translateX(-100%);}
+65%{transform:translateX(-100%);}
+
+70%{transform:translateX(-200%);}
+100%{transform:translateX(-200%);}
+
+}
+
+/* FLOATING BADGES */
+
+.badge{
+position:absolute;
+padding:16px 22px;
+background:white;
+border-radius:18px;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+font-weight:600;
+font-size:15px;
+animation:float 4s infinite ease-in-out;
+}
+
+.b1{
+top:40px;
+left:-30px;
+}
+
+.b2{
+bottom:40px;
+right:-20px;
+}
+
+.b3{
+top:50%;
+right:-40px;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-12px);
+}
+}
+
+/* SECTION */
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+font-size:55px;
+text-align:center;
+margin-bottom:70px;
+font-weight:800;
+color:#ff6b6b;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+/* CARDS */
+
+.card{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:30px;
+transition:0.4s;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+width:100%;
+height:6px;
+background:linear-gradient(to right,#ff6b6b,#ffd166);
+top:0;
+left:0;
+}
+
+.card:hover{
+transform:translateY(-12px);
+}
+
+.card i{
+font-size:48px;
+margin-bottom:20px;
+color:#ff6b6b;
+}
+
+.card h3{
+font-size:25px;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.9;
+color:#555;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:60px;
+}
+
+.stat-box{
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.stat-box h2{
+font-size:50px;
+margin-bottom:10px;
+color:#ff6b6b;
+}
+
+.stat-box p{
+color:#666;
+}
+
+/* EXPERIENCE */
+
+.timeline{
+display:grid;
+gap:30px;
+max-width:950px;
+margin:auto;
+}
+
+.exp-card{
+background:white;
+padding:40px;
+border-left:8px solid #ff6b6b;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+transition:0.4s;
+}
+
+.exp-card:hover{
+transform:translateX(10px);
+}
+
+.exp-card h3{
+font-size:28px;
+margin-bottom:15px;
+color:#ff6b6b;
+}
+
+.exp-card p{
+line-height:1.9;
+color:#555;
+}
+
+/* CONTACT */
+
+.contact{
+background:white;
+padding:70px 50px;
+border-radius:35px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.05);
+}
+
+.contact h2{
+font-size:55px;
+margin-bottom:20px;
+color:#ff6b6b;
+}
+
+.contact p{
+color:#666;
+line-height:1.9;
+margin-bottom:35px;
+}
+
+/* SOCIAL */
+
+.social-icons{
+margin-top:25px;
+}
+
+.social-icons a{
+width:65px;
+height:65px;
+display:inline-flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+background:#ff6b6b;
+color:white;
+font-size:24px;
+margin:0 10px;
+text-decoration:none;
+transition:0.4s;
+}
+
+.social-icons a:hover{
+transform:translateY(-8px) scale(1.1);
+background:#222;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px;
+text-align:center;
+color:#777;
+font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero-left h1{
+font-size:58px;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.circle-slider{
+width:300px;
+height:300px;
+}
+
+.slides img{
+height:300px;
+}
+
+nav ul{
+display:none;
+}
+
+.badge{
+display:none;
+}
+
+.section-title{
+font-size:42px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">Rabia.</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<!-- LEFT -->
+
+<div class="hero-left">
+
+<h1>
+Rabia <span>Saeed</span>
+</h1>
+
+<h3>
+Administrative Assistant • Document Controller • Real Estate Agent
+</h3>
+
+<p>
+Experienced in office administration, customer support, real estate coordination, scheduling, document handling, records management, and professional office operations.
+</p>
+
+<div class="hero-buttons">
+
+<a href="Rabia-CV.pdf" download class="btn primary-btn">
+<i class="fa-solid fa-download"></i>
+Download CV
+</a>
+
+<a href="#contact" class="btn secondary-btn">
+<i class="fa-solid fa-paper-plane"></i>
+Contact Me
+</a>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="hero-right">
+
+<div class="circle-slider">
+
+<div class="slides">
+
+<img src="rabia.jpg">
+<img src="rabia.jpg">
+<img src="rabia.jpg">
+
+</div>
+
+</div>
+
+<div class="badge b1">
+<i class="fa-solid fa-file-lines"></i>
+Document Control
+</div>
+
+<div class="badge b2">
+<i class="fa-solid fa-building"></i>
+Real Estate
+</div>
+
+<div class="badge b3">
+<i class="fa-solid fa-headset"></i>
+Customer Support
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">
+About Me
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-user-tie"></i>
+
+<h3>Professional Summary</h3>
+
+<p>
+Dedicated office professional with banking and real estate experience, skilled in administration, communication, scheduling, coordination, and office management.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-briefcase"></i>
+
+<h3>Career Profile</h3>
+
+<p>
+Bachelor of Science in Data Science with strong expertise in office support, document management, customer coordination, and administrative operations.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-award"></i>
+
+<h3>Work Approach</h3>
+
+<p>
+Focused on professionalism, organization, teamwork, and delivering efficient administrative support in fast-paced office environments.
+</p>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h2>2+</h2>
+<p>Professional Experiences</p>
+</div>
+
+<div class="stat-box">
+<h2>8+</h2>
+<p>Core Skills</p>
+</div>
+
+<div class="stat-box">
+<h2>100%</h2>
+<p>Work Dedication</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="section-title">
+Core Skills
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fa-solid fa-folder-open"></i>
+<h3>Document Control</h3>
+<p>Professional handling of office files and records.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-keyboard"></i>
+<h3>Data Entry</h3>
+<p>Accurate and efficient professional data management.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-headset"></i>
+<h3>Customer Support</h3>
+<p>Professional communication and client coordination.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-building"></i>
+<h3>Real Estate Support</h3>
+<p>Property records and office administration tasks.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-calendar-check"></i>
+<h3>Office Coordination</h3>
+<p>Scheduling meetings and workflow management.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-envelope"></i>
+<h3>Email Management</h3>
+<p>Professional email communication handling.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<h2 class="section-title">
+Experience
+</h2>
+
+<div class="timeline">
+
+<div class="exp-card">
+
+<h3>Allied Bank</h3>
+
+<p>
+Handled customer support, office documentation, communication, scheduling, records management, and professional administrative coordination.
+</p>
+
+</div>
+
+<div class="exp-card">
+
+<h3>My Estate Real Estate</h3>
+
+<p>
+Managed property records, office files, client coordination, documentation handling, administrative support, and reporting professionally.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title">
+Services
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<i class="fa-solid fa-briefcase"></i>
+
+<h3>Office Administration</h3>
+
+<p>
+Professional office coordination, workflow management, scheduling, and administrative support.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-file-shield"></i>
+
+<h3>Document Management</h3>
+
+<p>
+Handling reports, office files, documentation, and records professionally.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-city"></i>
+
+<h3>Real Estate Administration</h3>
+
+<p>
+Property coordination, documentation, and administrative office support.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<h2>Let's Connect</h2>
+
+<p>
+Available for Administrative Assistant, Document Controller, Office Coordinator, and Real Estate opportunities.
+</p>
+
+<div class="social-icons">
+
+<a href="mailto:rabiaasaeed11@gmail.com">
+<i class="fa-solid fa-envelope"></i>
+</a>
+
+<a href="https://wa.me/971563991285" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 Rabia Saeed | Modern Portfolio
+
+</footer>
+
+</body>
+</html>
